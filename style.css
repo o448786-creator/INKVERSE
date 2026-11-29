@@ -1,0 +1,185 @@
+/* Gibi, Mangá & E-book Store */
+:root {
+  --bg:#0f1117; --card:#1a1d26; --accent:#ff4757; --free:#2ed573;
+  --text:#f1f2f6; --muted:#a4b0be; --border:#2f3542; --gold:#ffa502;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--text);padding:24px}
+button,input,select{font-family:inherit}button{cursor:pointer}
+header{max-width:1120px;margin:0 auto 24px}
+.topo-linha{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font-size:1.7rem}.subtitulo{color:var(--muted);margin-top:5px;font-size:.9rem}
+.busca-wrap{flex:1;min-width:240px;max-width:430px}
+.busca-wrap input{width:100%;padding:12px 15px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
+.busca-wrap input:focus{border-color:var(--accent)}
+.barra-filtros{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.filtros{display:flex;flex-wrap:wrap;gap:6px}
+.filtros button,.btn-carrinho,.btn-topo{background:var(--card);color:var(--text);border:1px solid var(--border);padding:9px 14px;border-radius:8px;font-size:.88rem}
+.filtros button:hover,.filtros button.ativo{background:var(--accent);border-color:var(--accent)}
+.btn-carrinho{font-weight:bold;background:#252a35}.btn-carrinho:hover{background:var(--accent)}
+.grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#57606f}
+.capa-wrap{position:relative;height:300px;background:#1e272e}
+.capa-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.selo-preco{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:6px;font-size:.78rem;font-weight:bold;color:#111}
+.selo-gratis{background:var(--free)}.selo-pago{background:var(--gold)}
+.info{padding:14px;display:flex;flex-direction:column;gap:14px;flex:1}
+.tag{color:var(--accent);text-transform:uppercase;font-size:.73rem;font-weight:bold}
+.titulo{font-size:1.05rem;font-weight:bold;margin-top:4px}.meta{color:var(--muted);font-size:.85rem;margin-top:6px}
+.preco{margin-top:8px;font-size:1rem;font-weight:bold}.botoes-card{display:flex;gap:8px}
+.btn-primario,.btn-secundario{flex:1;padding:10px;border:0;border-radius:8px;font-weight:bold;font-size:.86rem;text-align:center}
+.btn-primario{background:var(--accent);color:#fff}.btn-primario:hover{filter:brightness(1.1)}
+.btn-gratis{background:var(--free);color:#111}.btn-secundario{background:#2f3542;color:#fff}
+.vazio{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);padding:20px;z-index:20;overflow-y:auto}
+.modal.aberto{display:block}.modal-box{max-width:800px;margin:0 auto;background:var(--card);padding:20px;border-radius:12px;border:1px solid var(--border)}
+.modal-topo{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-topo-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seletor-cap{background:#2f3542;color:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:8px}.btn-topo.ativo{background:var(--accent)}
+.area-paginas img{width:100%;max-height:75vh;object-fit:contain;border-radius:6px;background:#000;display:block;margin:0 auto 8px}
+.modo-webtoon img{max-height:none;border-radius:0}
+.aviso-bloqueio{background:#2f3542;padding:30px;border-radius:10px;text-align:center}
+.aviso-bloqueio h2{margin-bottom:10px}.aviso-bloqueio p{color:var(--muted);margin-bottom:20px;line-height:1.5}
+.controles{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.controles button{background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:bold}
+.controles button:disabled{opacity:.35;cursor:not-allowed}#contador-pag{color:var(--muted)}
+.item-carrinho{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:12px}
+.item-info{flex:1}.item-preco{color:var(--muted);font-size:.85rem;margin-top:5px}
+.item-acoes{display:flex;gap:8px;align-items:center}.btn-remover{background:#57606f;color:#fff;border:0;padding:7px 10px;border-radius:6px}
+.total-carrinho{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px;font-size:1.1rem;font-weight:bold}
+.box-pix{margin-top:16px;padding:15px;background:#111318;border-radius:8px;border:1px dashed var(--border);color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.box-pix strong{color:#fff}
+@media(max-width:600px){body{padding:14px}h1{font-size:1.4rem}.topo-linha{align-items:stretch}.busca-wrap{max-width:none}.barra-filtros{align-items:stretch}.filtros{width:100%}.filtros button{flex:1}.btn-carrinho{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.capa-wrap{height:230px}.titulo{font-size:.92rem}.meta{font-size:.76rem}.botoes-card{flex-direction:column}.box-pix{flex-direction:column;align-items:stretch}.item-carrinho{align-items:flex-start;flex-direction:column}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.capa-wrap{height:320px}}
+
+
+/* ==================== PUBLICIDADE ==================== */
+.anuncio-flutuante{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  width:300px;
+  min-height:250px;
+  z-index:15;
+  background:linear-gradient(145deg,#171a22,#0d0f14);
+  border:1px solid #3a4050;
+  border-radius:12px;
+  box-shadow:0 12px 35px rgba(0,0,0,.45);
+  overflow:hidden;
+  animation:entradaAnuncio .35s ease-out;
+}
+.anuncio-conteudo{
+  min-height:250px;
+  padding:24px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.anuncio-label{
+  color:var(--muted);
+  font-size:.68rem;
+  letter-spacing:1.5px;
+  margin-bottom:14px;
+}
+.anuncio-titulo{
+  font-size:1.35rem;
+  font-weight:800;
+  margin-bottom:10px;
+}
+.anuncio-texto{
+  color:var(--muted);
+  font-size:.84rem;
+  line-height:1.5;
+  max-width:240px;
+  margin-bottom:18px;
+}
+.anuncio-link{
+  display:inline-block;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  padding:9px 16px;
+  border-radius:7px;
+  font-size:.82rem;
+  font-weight:700;
+}
+.fechar-anuncio{
+  position:absolute;
+  top:7px;
+  right:8px;
+  z-index:2;
+  width:28px;
+  height:28px;
+  border:1px solid #4b5262;
+  border-radius:50%;
+  background:#111318;
+  color:#fff;
+  font-size:20px;
+  line-height:24px;
+  cursor:pointer;
+}
+.fechar-anuncio:hover{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.anuncio-fechado{display:none;}
+@keyframes entradaAnuncio{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+  .anuncio-flutuante{
+    right:10px;
+    bottom:10px;
+    width:min(300px,calc(100vw - 20px));
+    min-height:180px;
+  }
+  .anuncio-conteudo{min-height:180px;padding:20px 16px;}
+  .anuncio-titulo{font-size:1.1rem;}
+  .anuncio-texto{font-size:.78rem;}
+}
+
+
+.banner-inkverse {
+    max-width: 1120px;
+    margin: 0 auto 24px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #263b66;
+    box-shadow: 0 0 30px rgba(0, 119, 255, 0.25);
+}
+
+.banner-inkverse img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .banner-inkverse {
+        margin-bottom: 16px;
+        border-radius: 10px;
+    }
+
+    .banner-inkverse img {
+        min-height: 180px;
+        object-fit: cover;
+    }
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-inkverse {
+    width: 190px;
+    height: auto;
+    display: block;
+}

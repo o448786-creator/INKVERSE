@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>inkverse</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="assets/logo-inkverse.png">
+</head>
+<body>
+  <header class="banner-inkverse">
+    <img src="assets/banner-inkverse.png" alt="InkVerse - Sua Biblioteca Digital">
+</header>
+<header>
+  <div class="topo-linha">
+    <div>
+      <h1>Gibi, Mangá & E-books</h1>
+      <p class="subtitulo">Sua biblioteca digital</p>
+    </div>
+    <div class="busca-wrap">
+      <input id="campo-busca" type="text" placeholder="Buscar por título ou gênero..." oninput="atualizarBusca(this.value)">
+    </div>
+  </div>
+  <div class="barra-filtros">
+    <div class="filtros">
+      <button class="ativo" onclick="filtrar('todos', this)">Todos</button>
+      <button onclick="filtrar('mangá', this)">Mangás</button>
+      <button onclick="filtrar('gibi', this)">Gibis</button>
+      <button onclick="filtrar('ebook', this)">E-books</button>
+      <button onclick="filtrar('gratis', this)">Grátis</button>
+      <button onclick="filtrar('pago', this)">Pagos</button>
+    </div>
+    <button class="btn-carrinho" onclick="abrirCarrinho()">🛒 Carrinho (<span id="qtd-carrinho">0</span>)</button>
+  </div>
+</header>
+
+<main class="grid" id="catalogo"></main>
+
+<div class="modal" id="modal-leitor">
+  <div class="modal-box">
+    <div class="modal-topo">
+      <strong id="leitor-titulo"></strong>
+      <div class="modal-topo-btns">
+        <select id="seletor-capitulo" class="seletor-cap" onchange="trocarCapitulo(this.value)"></select>
+        <button id="btn-modo-pag" class="btn-topo ativo" onclick="mudarModo('pagina')">Página</button>
+        <button id="btn-modo-web" class="btn-topo" onclick="mudarModo('webtoon')">Webtoon</button>
+        <button class="btn-topo" onclick="fecharModal('modal-leitor')">Fechar</button>
+      </div>
+    </div>
+    <div class="area-paginas" id="area-paginas"></div>
+    <div class="controles" id="controles-pag">
+      <button id="btn-ant" onclick="mudarPagina(-1)">← Anterior</button>
+      <span id="contador-pag"></span>
+      <button id="btn-prox" onclick="mudarPagina(1)">Próxima →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-carrinho">
+  <div class="modal-box">
+    <div class="modal-topo">
+      <strong>Seu Carrinho</strong>
+      <button class="btn-topo" onclick="fecharModal('modal-carrinho')">Fechar</button>
+    </div>
+    <div id="lista-carrinho"></div>
+    <div class="box-pix">
+      <span>Chave Pix: <strong id="chave-pix">o448786@gmail.com</strong></span>
+      <button class="btn-topo" onclick="copiarPix()">Copiar Pix</button>
+    </div>
+    <div class="total-carrinho">
+      <span>Total: R$ <span id="valor-total">0,00</span></span>
+      <button class="btn-primario" onclick="finalizarCompra()">Ir para pagamento</button>
+    </div>
+  </div>
+</div>
+
+  <!-- PUBLICIDADE -->
+  <aside id="anuncio-flutuante" class="anuncio-flutuante" aria-label="Publicidade">
+    <button class="fechar-anuncio" type="button" onclick="fecharAnuncio()" aria-label="Fechar anúncio">×</button>
+    <div class="anuncio-conteudo">
+      <span class="anuncio-label">PUBLICIDADE</span>
+      <div class="anuncio-titulo">Seu anúncio aqui</div>
+      <div class="anuncio-texto">Espaço reservado para banner, parceiro ou produto.</div>
+      <a class="anuncio-link" href="#" onclick="return anuncioExemplo()">Saiba mais</a>
+    </div>
+  </aside>
+
+<script src="script.js"></script>
+</body>
+</html>

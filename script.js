@@ -17,7 +17,7 @@ const obras = [
     info:"Sci-Fi • Cap. 1 grátis + volume completo",capa:"assets/capas/cronicas-de-neon.jpeg",
     capitulos:[
       {nome:"Cap. 01 - Prévia Gratuita",bloqueado:false,paginas:["assets/paginas/neon/cap1-01.jpeg","assets/paginas/neon/cap1-02.svg","assets/paginas/neon/cap1-03.svg"]},
-      {nome:"Cap. 02 - Volume Completo",bloqueado:true,paginas:[]}
+      {nome:"Cap. 02 - Volume Completo",bloqueado:true,paginas:["assets/paginas/neon/cap1-01.jpeg","assets/paginas/neon/cap1-02.svg","assets/paginas/neon/cap1-03.svg"]}
     ]
   },
   {
